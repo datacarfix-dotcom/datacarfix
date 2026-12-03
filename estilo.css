@@ -627,8 +627,10 @@ h2 em { font-style: normal; color: var(--acento); }
   .sonido-btn { background: rgb(40 22 110 / .85); }
   /* textos de la portada: aparecen sin desenfoque animado */
   .momento, .momento.ativo { filter: none; }
-  /* portada más corta: se llega antes al contenido */
-  .cine { --altura: 300vh !important; }
+  /* portada más corta: 2 pantallas (1 de recorrido); los tres textos pasan más rápido y se llega antes al contenido */
+  .cine { --altura: 200vh !important; }
+  /* diagrama sobre el motor sin brillo difuso: el celular lo recalculaba en cada cuadro mientras se dibuja la línea */
+  .plano .diagrama { filter: none; }
   /* animaciones continuas que redibujan: brillo de la tarjeta de garantía y línea del QR (en el celular no se escanea la propia pantalla) */
   .cifra--garantia { animation: none; box-shadow: 0 0 0 1px rgb(74 222 128 / .6), 0 18px 46px rgb(22 163 74 / .35); }
   .qr-scan { animation: none; display: none; }
