@@ -583,6 +583,7 @@
       if (!valido) return avisar("Revisa los campos marcados.", "falha");
       if (!vinOk) return avisar("Revisa el VIN: debe tener 17 caracteres (letras y números, sin I, O ni Q).", "falha");
 
+      if (window.medirContacto) window.medirContacto("formulario");
       const dados = Object.fromEntries(new FormData(form));
       delete dados._honey;
       if (dados.vin) dados.vin = dados.vin.trim().toUpperCase();
@@ -637,4 +638,53 @@
       }
     });
   }
+})();
+
+/*  ── Medición (Google Analytics 4 y píxel de Meta) ─────────────────────────────
+    Se activa solo si config.js trae los IDs en SITE.analitica. Registra:
+    · clic en cualquier enlace a WhatsApp → GA4 "contactar_whatsapp" · Meta "Contact"
+    · formulario válido enviado           → GA4 "generate_lead"      · Meta "Lead"      */
+(() => {
+  const A = (window.SITE && window.SITE.analitica) || {};
+  const ga4 = String(A.ga4 || "").trim();
+  const pixel = String(A.metaPixel || "").replace(/\D/g, "");
+
+  if (ga4) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", ga4);
+  }
+
+  if (pixel) {
+    /* Código base oficial del píxel de Meta */
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", pixel);
+    window.fbq("track", "PageView");
+  }
+
+  window.medirContacto = (origen) => {
+    if (origen === "formulario") {
+      if (window.gtag && ga4) window.gtag("event", "generate_lead", { metodo: "formulario" });
+      if (window.fbq && pixel) window.fbq("track", "Lead");
+    } else {
+      if (window.gtag && ga4) window.gtag("event", "contactar_whatsapp", { origen });
+      if (window.fbq && pixel) window.fbq("track", "Contact");
+    }
+  };
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!a) return;
+    const zona = a.closest("section, footer, aside");
+    window.medirContacto(a.classList.contains("whats") ? "boton-flotante" : (zona && zona.id) || "pie");
+  });
 })();

@@ -1,0 +1,13 @@
+{
+  "name": "DATACARFIX",
+  "short_name": "DATACARFIX",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#6c47f5",
+  "theme_color": "#6c47f5",
+  "icons": [
+    { "src": "/assets/img/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

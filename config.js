@@ -13,6 +13,15 @@ window.SITE = {
     assunto: "Nuevo contacto desde el sitio DATACARFIX",
   },
 
+  // Medición de visitas y contactos. Vacío = apagado (no se carga nada).
+  // ga4: ID de Google Analytics 4, empieza con "G-" (analytics.google.com → Administrar → Flujos de datos).
+  // metaPixel: número del píxel de Meta (business.facebook.com → Administrador de eventos).
+  // Eventos que se registran: clic a WhatsApp ("contactar_whatsapp" / Contact) y formulario enviado ("generate_lead" / Lead).
+  analitica: {
+    ga4: "",
+    metaPixel: "",
+  },
+
   // Portada: orden de prioridad → cuadros (frames) > video > foto/plano (SVG).
   // Para volver a la foto con el diagrama, deja video: ""
   video: "assets/video/portada.mp4",
