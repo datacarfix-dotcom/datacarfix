@@ -61,15 +61,37 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   transition: background .4s var(--ease), backdrop-filter .4s;
 }
 .topo.rolou { background: rgb(40 22 110 / .7); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.marca { text-decoration: none; display: flex; align-items: center; }
-.marca-logo { height: 34px; width: auto; }
+.marca { text-decoration: none; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.marca picture { display: contents; }
+/* Logo: emblema con fondo transparente (assets/img/logo.webp, respaldo PNG). Se achica un poco al desplazarse. */
+.marca-logo {
+  width: 52px; height: 52px; flex-shrink: 0; object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgb(16 8 52 / .45));
+  transition: width .4s var(--ease), height .4s var(--ease), transform .4s var(--ease);
+}
+.marca:hover .marca-logo { transform: rotate(-8deg) scale(1.04); }
+.topo.rolou .marca-logo { width: 42px; height: 42px; }
+.marca-texto { line-height: 1; }
 .marca-texto { font-family: var(--fonte-titulo); font-size: 21px; font-weight: 800; font-stretch: 125%; letter-spacing: .04em; }
 .marca-texto b { color: var(--acento); font-weight: inherit; }
 .menu { display: flex; gap: 28px; align-items: center; font-size: 14px; letter-spacing: .04em; }
-.menu a { text-decoration: none; opacity: .8; transition: opacity .3s; }
+.menu a { text-decoration: none; opacity: .8; transition: opacity .3s; white-space: nowrap; }
 .menu a:hover { opacity: 1; }
 .menu-cta { border: 1px solid var(--linha); padding: 9px 16px; border-radius: 999px; opacity: 1 !important; }
-@media (max-width: 760px) { .menu a:not(.menu-cta) { display: none; } }
+@media (max-width: 1180px) { .menu { gap: 18px; } }
+/* Tablet y celular: solo el botón Contacto; el logo lleva al inicio */
+@media (max-width: 960px) { .menu a:not(.menu-cta) { display: none; } }
+@media (max-width: 760px) {
+  .marca { gap: 9px; }
+  .marca-logo { width: 42px; height: 42px; }
+  .topo.rolou .marca-logo { width: 36px; height: 36px; }
+  .marca-texto { font-size: 18px; }
+}
+@media (max-width: 360px) {
+  .marca-logo, .topo.rolou .marca-logo { width: 34px; height: 34px; }
+  .marca-texto { font-size: 16px; letter-spacing: .02em; }
+  .menu-cta { padding: 8px 12px; }
+}
 
 /*  ── Apertura cinematográfica ────────────────────────────────────────────  */
 .cine { position: relative; height: var(--altura, 400vh); }
