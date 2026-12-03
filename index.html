@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>DATACARFIX · Información de reparación automotriz para talleres</title>
+<meta content="Información de reparación para talleres mecánicos y eléctricos: diagramas, procedimientos y especificaciones de vehículos de 1955 a 2026. México y Latinoamérica." name="description"/>
+<meta content="DATACARFIX" property="og:title"/>
+<meta content="Información de reparación para talleres mecánicos y eléctricos, vehículos de 1955 a 2026." property="og:description"/>
+<meta content="assets/img/portada.jpg" property="og:image"/>
+<meta content="#6c47f5" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="estilo.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topo">
+<a aria-label="DATACARFIX, ir al inicio" class="marca" href="#inicio">
+<!-- Con logo: <img src="assets/logo.svg" alt="DATACARFIX" class="marca-logo"> -->
+<span class="marca-texto">DATACAR<b>FIX</b></span>
+</a>
+<nav aria-label="Secciones" class="menu">
+<a href="#inicio">Inicio</a>
+<a href="#menu">Menú</a>
+<a href="#sobre">Sobre nosotros</a>
+<a href="#testimonio">Testimonios</a>
+<a class="menu-cta" href="#contacto">Contacto</a>
+</nav>
+</header>
+<main>
+<!-- INICIO: foto de portada con acercamiento al motor y diagrama animado encima.
+     La foto y los trazos comparten coordenadas (1920 x 1072). Cada .momento aparece en una franja del progreso (0 a 1).
+     Grupos con data-de/data-ate: sin data-modo = se dibujan los trazos; data-modo="fade" = aparece; data-modo="sumir" = desaparece. -->
+<section class="cine" id="inicio" style="--altura: 420vh">
+<div class="cine-palco">
+<canvas aria-hidden="true" class="cine-canvas"></canvas>
+
+<svg aria-hidden="true" class="plano cena-foto" data-viewbox-celular="860 0 560 1072" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1920 1072" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="brillo">
+      <stop offset="0" stop-color="#fffbe0" stop-opacity=".95"/>
+      <stop offset=".35" stop-color="#ffd76a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f3b949" stop-opacity="0"/>
+    </radialGradient>
+    <filter height="200%" id="difuso" width="200%" x="-50%" y="-50%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- La "cámara" se acerca al motor durante la primera parte del recorrido -->
+  <g class="camara" data-ate="0.6" data-cx="860" data-cy="700" data-zoom="0.15">
+    <image height="1072" href="assets/img/portada.jpg" preserveAspectRatio="none" width="1920"/>
+
+    <!-- Cortocircuito: destello, partículas y humo animados sobre la foto (se apagan al final) -->
+    <g data-ate="0.9" data-de="0.78" data-modo="sumir">
+      <circle class="chispa-luz" cx="940" cy="765" fill="url(#brillo)" r="95" stroke="none" style="mix-blend-mode: screen"/>
+      <g fill="#fff6b0" stroke="none">
+        <circle class="chispa" cx="968" cy="728" r="3"/>
+        <circle class="chispa" cx="910" cy="742" r="2.5"/>
+        <circle class="chispa" cx="955" cy="700" r="2.5"/>
+        <circle class="chispa" cx="985" cy="760" r="3"/>
+        <circle class="chispa" cx="925" cy="706" r="2"/>
+      </g>
+      <g fill="#ece9f4" fill-opacity=".22" filter="url(#difuso)" stroke="none">
+        <circle class="humo" cx="930" cy="640" r="40"/>
+        <circle class="humo" cx="960" cy="560" r="55"/>
+        <circle class="humo" cx="910" cy="490" r="65"/>
+      </g>
+    </g>
+
+    <!-- Diagrama DATACARFIX: marca dónde está la falla -->
+    <g class="diagrama" data-ate="0.92" data-de="0.62">
+      <circle class="laranja" cx="905" cy="770" r="62"/>
+      <path class="laranja" d="M845 776C800 760 750 740 690 738"/>
+      <circle class="no" cx="690" cy="738" r="7"/>
+      <path class="guia" d="M890 710L840 320H830"/>
+      <rect class="etiqueta aparece" height="40" rx="20" width="400" x="430" y="300"/>
+      <text text-anchor="middle" x="630" y="328">01 · CORTO EN EL ARNÉS</text>
+      <path class="guia" d="M690 738L650 460H640"/>
+      <rect class="etiqueta aparece" height="40" rx="20" width="400" x="240" y="440"/>
+      <text text-anchor="middle" x="440" y="468">02 · SIGUE EL CIRCUITO</text>
+    </g>
+  </g>
+</svg>
+
+<div class="cine-vinheta"></div><div class="momento" data-ate="0.28" data-de="0">
+<div class="painel painel--vidro">
+<h1 class="titulo-abertura">Servicios de información automotriz 2026</h1>
+<p class="apoio">Información de reparación para talleres mecánicos y eléctricos, de 1955 a 2026.</p>
+</div>
+</div>
+<div class="momento momento--direita" data-ate="0.64" data-de="0.36">
+<div class="painel painel--vidro">
+<p class="destaque">¿Un corto en el cableado y no sabes por dónde empezar?</p>
+</div>
+</div>
+<div class="momento momento--direita momento--cta" data-ate="1" data-de="0.72">
+<div class="painel painel--vidro">
+<p class="destaque">Con el diagrama correcto, sabes dónde buscar.</p>
+<a class="botao js-whats" href="https://wa.me/529231311022?text=Hola%2C%20quiero%20solicitar%20una%20cuenta%20demo" rel="noopener" target="_blank">Solicita tu cuenta demo por WhatsApp</a>
+</div>
+</div>
+<button aria-pressed="false" class="sonido-btn sonido-btn--portada" hidden="" type="button"></button>
+<div aria-hidden="true" class="cine-dica"><span></span>desliza</div>
+</div>
+</section>
+
+<!-- MENÚ: arte de fondo difuminado (diagrama eléctrico), tarjetas encima -->
+<section class="secao secao--larga" id="menu">
+<img alt="" class="arte arte--fundo" loading="lazy" src="assets/img/menu.svg"/>
+<div class="painel painel--cabecalho revelar">
+<span class="rotulo">01 · MENÚ</span>
+<h2>Información automotriz original a tu alcance</h2>
+<p class="subtitulo">Para tu taller, al instante y sin pagar por adelantado.</p>
+</div>
+<div class="cartoes">
+<article class="painel cartao revelar">
+<button aria-label="Ampliar ejemplo: despiece de transmisión" class="muestra" data-zoom="assets/img/muestra-transmision.png" style="--foco: 50% 30%" type="button">
+<img alt="Ejemplo de despiece de una transmisión automática con piezas numeradas" loading="lazy" src="assets/img/muestra-transmision.png"/>
+<span class="muestra-tag">Ver ejemplo</span>
+</button>
+<h3>Cobertura Total 1955–2026</h3>
+<p>Marcas americanas, asiáticas y europeas. Desde clásicos hasta los modelos más recientes que llegan al taller día a día.</p>
+</article>
+<article class="painel cartao revelar">
+<button aria-label="Ampliar ejemplo: lista de conectores" class="muestra" data-zoom="assets/img/muestra-conectores.png" style="--foco: 50% 22%" type="button">
+<img alt="Ejemplo de lista de conectores con la numeración de pines" loading="lazy" src="assets/img/muestra-conectores.png"/>
+<span class="muestra-tag">Ver ejemplo</span>
+</button>
+<h3>Precisión Mecánica y Eléctrica</h3>
+<p>Especificaciones exactas de torque, tiempos de distribución, tablas de fusibles, pines de conectores y cartas de diagnóstico paso a paso.</p>
+</article>
+<article class="painel cartao revelar">
+<button aria-label="Ampliar ejemplo: diagrama eléctrico" class="muestra" data-zoom="assets/img/muestra-diagrama.png" style="--foco: 50% 62%" type="button">
+<img alt="Ejemplo de diagrama eléctrico a color con fusibles, relevadores y colores de cable" loading="lazy" src="assets/img/muestra-diagrama.png"/>
+<span class="muestra-tag">Ver ejemplo</span>
+</button>
+<h3>Diagramas Eléctricos a Color y Rutas Claras</h3>
+<p>Evita adivinanzas, errores de cableado o pérdida de tiempo con esquemas nítidos, interactivos y con códigos de color de fabricante.</p>
+</article>
+<article class="painel cartao cartao--destaque revelar">
+<span class="rotulo">24/7</span>
+<h3>Acceso Garantizado</h3>
+<p class="frase-24"><strong>Sin complicaciones de acceso.</strong> La respuesta técnica exacta en el momento que la necesitas, directamente en tu celular mientras estás bajo el vehículo.</p>
+<a class="botao botao--verde js-whats" href="#contacto" rel="noopener" target="_blank">Solicita tu cuenta demo</a>
+</article>
+</div>
+<dialog aria-label="Ejemplo ampliado" class="visor">
+<img alt="" src=""/>
+<button class="visor-cerrar" type="button">Cerrar ✕</button>
+</dialog>
+</section>
+
+<!-- SOBRE NOSOTROS: arte fusionado a la derecha, texto en panel a la izquierda -->
+<section class="secao secao--sobre" id="sobre">
+<video aria-hidden="true" class="arte arte--direita arte--foto arte--video" disablepictureinpicture loop muted playsinline preload="metadata" src="assets/video/sobre.mp4?v=4#t=0.1"></video><button aria-pressed="false" class="sonido-btn sonido-btn--sobre" hidden="" type="button"></button><div class="secao-grade secao-grade--amplia">
+<div class="painel revelar">
+<span class="rotulo">02 · SOBRE NOSOTROS</span>
+<h2>Diagnósticos precisos <em>a la primera, sin adivinar.</em></h2>
+<p class="lead">Ponemos en tus manos la mayor cobertura técnica (1955-2026): manuales de taller, esquemas eléctricos y boletines oficiales para elevar la rapidez y rentabilidad de tu negocio automotriz.</p>
+</div>
+</div>
+<div class="cifras">
+<article class="painel cifra revelar">
+<strong class="cifra-titulo"><span class="cifra-num">+70</span> años de cobertura</strong>
+<p><strong class="resalte resalte--anios">De 1955 – 2026</strong>De clásicos a los sistemas electrónicos más recientes.</p>
+</article>
+<article class="painel cifra revelar">
+<strong class="cifra-titulo">Accesibilidad</strong>
+<p>Consulta desde computadora, laptop, tablet o celular con tu <strong class="resalte">usuario y contraseña personalizada</strong>.</p>
+</article>
+<article class="painel cifra cifra--garantia revelar">
+<svg aria-hidden="true" class="garantia-icono" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.4v6.1c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10V5.4L12 2.5Z" fill="currentColor" opacity=".18"/><path d="M12 2.5 4.5 5.4v6.1c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10V5.4L12 2.5Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+<strong class="cifra-titulo">Garantía total</strong>
+<p><strong class="garantia-clave">Sin anticipos ni adelantos.</strong> Realizas tu pago solo cuando tu acceso esté <strong class="garantia-verde">100% activo y verificado</strong>.</p>
+</article>
+</div>
+</section>
+
+<!-- TESTIMONIOS: recomendaciones de clientes en video vertical 9:16, cada una con su audio.
+     · assets/video/testimonio-harold.mp4 (1:52) · assets/video/testimonio-jorge.mp4 (1:39, volteado: venía en espejo)
+     Para agregar otro: copia un <figure class="testimonio"> completo y cambia video, portada, nombre y duración.
+     Ningún video se descarga hasta que el visitante pulsa reproducir; solo suena uno a la vez y se pausa al salir de pantalla. -->
+<section class="secao secao--testimonio" id="testimonio">
+<div class="testimonio-grade">
+<div class="painel testimonio-texto revelar">
+<span class="rotulo">03 · TESTIMONIOS</span>
+<svg aria-hidden="true" class="testimonio-comillas" viewBox="0 0 48 36"><path d="M0 36V21.6C0 9.4 6.2 2.2 18.6 0l2 5.2C13.9 7 10.6 10.8 10.4 16.6H19V36H0Zm28 0V21.6C28 9.4 34.2 2.2 46.6 0l2 5.2c-6.7 1.8-10 5.6-10.2 11.4H47V36H28Z" fill="currentColor"/></svg>
+<h2>La recomendación <em>de quien ya lo usa.</em></h2>
+<p class="lead">Técnicos que ya trabajan con DATACARFIX te cuentan su experiencia, en sus propias palabras.</p>
+<a class="botao js-whats" href="#contacto" rel="noopener" target="_blank">Solicita tu cuenta demo</a>
+</div>
+<div class="testimonios">
+<figure class="testimonio revelar">
+<div class="testimonio-marco">
+<video class="testimonio-video" playsinline preload="none" poster="assets/img/testimonio-harold.jpg" src="assets/video/testimonio-harold.mp4" aria-label="Video: recomendación de Harold, cliente DATACARFIX"></video>
+<button class="testimonio-play" type="button" aria-label="Reproducir la recomendación de Harold (1:52)">
+<span aria-hidden="true" class="testimonio-play-icono"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5L7 4.5Z" fill="currentColor"/></svg></span>
+<span class="testimonio-duracion">1:52 · con sonido</span>
+</button>
+</div>
+<figcaption class="testimonio-firma">
+<span aria-hidden="true" class="testimonio-avatar">H</span>
+<span><strong>Harold</strong><span>Cliente DATACARFIX</span></span>
+</figcaption>
+</figure>
+<figure class="testimonio revelar">
+<div class="testimonio-marco">
+<video class="testimonio-video" playsinline preload="none" poster="assets/img/testimonio-jorge.jpg" src="assets/video/testimonio-jorge.mp4" aria-label="Video: recomendación de Jorge, cliente DATACARFIX"></video>
+<button class="testimonio-play" type="button" aria-label="Reproducir la recomendación de Jorge (1:39)">
+<span aria-hidden="true" class="testimonio-play-icono"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5L7 4.5Z" fill="currentColor"/></svg></span>
+<span class="testimonio-duracion">1:39 · con sonido</span>
+</button>
+</div>
+<figcaption class="testimonio-firma">
+<span aria-hidden="true" class="testimonio-avatar">J</span>
+<span><strong>Jorge</strong><span>Cliente DATACARFIX</span></span>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<!-- CONTACTO: formulario que se envía al correo configurado en config.js -->
+<section class="secao secao--contato" id="contacto">
+<img alt="" class="arte arte--fundo arte--contato" loading="lazy" src="assets/img/contato-taller.jpg"/>
+<div class="contato-grade">
+<div class="painel painel--form revelar">
+<span class="rotulo">04 · CONTACTO</span>
+<h2>Obtén la información técnica de tu auto hoy</h2>
+<p>Dinos marca, modelo, año, el VIN y qué necesitas. Te respondemos por correo o por WhatsApp.</p>
+<form class="form" novalidate="">
+<div class="campo">
+<label for="f-nome">Nombre</label>
+<input autocomplete="name" id="f-nome" name="nombre" required=""/>
+</div>
+<div class="campo">
+<label for="f-email">Correo electrónico</label>
+<input autocomplete="email" id="f-email" name="correo" required="" type="email"/>
+</div>
+<div class="campo">
+<label for="f-tel">WhatsApp</label>
+<input autocomplete="tel" id="f-tel" inputmode="tel" name="whatsapp" required="" type="tel"/>
+</div>
+<div class="campo">
+<label for="f-veh">Vehículo (marca, modelo y año)</label>
+<input id="f-veh" name="vehiculo"/>
+</div>
+<div class="campo campo--inteiro">
+<label for="f-vin">VIN</label>
+<input autocapitalize="characters" autocomplete="off" class="campo-vin" id="f-vin" maxlength="17" name="vin" placeholder="17 caracteres, ej.: 1HGCM82633A004352" spellcheck="false"/>
+</div>
+<div class="campo campo--inteiro">
+<label for="f-msg">¿Qué información necesitas?</label>
+<textarea id="f-msg" name="mensaje" placeholder="Ej.: diagrama eléctrico del sistema de carga" rows="4"></textarea>
+</div>
+<input aria-hidden="true" autocomplete="off" class="pote" name="_honey" tabindex="-1" type="text"/>
+<button class="botao campo--inteiro" type="submit">Consultar información</button>
+<p aria-live="polite" class="form-status campo--inteiro" role="status"></p>
+</form>
+</div>
+<!-- QR de WhatsApp (assets/img/qr-whatsapp.svg) → https://wa.me/message/ZF4QA4KSGQTCO1
+     Corrección de errores alta (H): el logo del centro no impide leerlo. Si cambia el enlace, hay que generar otro QR. -->
+<aside aria-label="Escríbenos por WhatsApp con el código QR" class="painel qr-cartao revelar">
+<span class="rotulo">ESCANEA Y ESCRÍBENOS</span>
+<a aria-label="Abrir el chat de WhatsApp de DATACARFIX" class="qr-visor" href="https://wa.me/message/ZF4QA4KSGQTCO1" rel="noopener" target="_blank">
+<span aria-hidden="true" class="qr-esquinas"></span>
+<img alt="Código QR para escribir a DATACARFIX por WhatsApp" class="qr-img" height="41" src="assets/img/qr-whatsapp.svg" width="41"/>
+<span aria-hidden="true" class="qr-scan"></span>
+</a>
+<p class="qr-texto"><strong>Apunta la cámara de tu celular</strong> y abre el chat con nosotros al instante.</p>
+<a class="botao botao--verde qr-boton" href="https://wa.me/message/ZF4QA4KSGQTCO1" rel="noopener" target="_blank">Abrir WhatsApp</a>
+</aside>
+</div>
+</section>
+</main>
+<footer class="rodape">
+<div class="painel rodape-painel">
+<span class="marca-texto">DATACAR<b>FIX</b></span>
+<span>México y Latinoamérica</span>
+<span>© <span data-ano=""></span> DATACARFIX</span>
+</div>
+</footer>
+<a aria-label="Conversar por WhatsApp" class="whats" rel="noopener" target="_blank">
+<svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z" fill="currentColor"></path></svg>
+</a>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

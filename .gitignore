@@ -1,0 +1,14 @@
+# Archivos que la página ya no usa: se quedan en la computadora, no se publican
+assets/audio/
+assets/video/despedida.mp4
+assets/img/despedida-auto.webp
+assets/img/despedida-conductor.png
+assets/img/contato-diagrama.png
+assets/img/contato-tecnico.jpg
+assets/img/contato.svg
+assets/img/sobre-tecnico.jpg
+assets/img/sobre.svg
+
+# Windows
+Thumbs.db
+desktop.ini

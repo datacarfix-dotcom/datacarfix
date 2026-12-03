@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <!-- Arte temporal DATACARFIX: diagrama eléctrico (cámbialo por tu foto cuando quieras) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#f3b949" stroke-width="3">
+      <path d="M0 300H520L580 240H980L1040 300H1600"/>
+      <path d="M0 600H380L440 660H1160L1220 600H1600"/>
+      <path d="M1100 450H1180c0-30 30-30 30 0c0-30 30-30 30 0c0-30 30-30 30 0H1500"/>
+    </g>
+    <g stroke="#f3ece2" stroke-opacity=".55" stroke-width="2">
+      <path d="M580 240V120H740"/>
+      <path d="M980 240V120H830"/>
+      <rect x="740" y="96" width="90" height="48" rx="4"/>
+      <path d="M760 144v14M785 144v14M810 144v14"/>
+      <path d="M440 660V780"/>
+      <path d="M1160 660V800H1300"/>
+      <rect x="1300" y="776" width="80" height="48" rx="4"/>
+      <path d="M1320 776v-12M1340 776v-12M1360 776v-12"/>
+      <path d="M160 450H300l15-20l30 40l30-40l30 40l30-40l15 20H760"/>
+      <rect x="760" y="435" width="80" height="30" rx="15"/>
+      <path d="M760 450H840"/>
+      <path d="M840 450H1000V500M970 500H1030M980 512H1020M990 524H1010"/>
+      <path d="M1000 450H1100"/>
+      <path d="M160 300V450"/>
+      <path d="M1500 450V300"/>
+      <path d="M200 780H440M200 760v40"/>
+    </g>
+    <g fill="#f3b949" stroke="none">
+      <circle cx="580" cy="240" r="7"/>
+      <circle cx="980" cy="240" r="7"/>
+      <circle cx="440" cy="660" r="7"/>
+      <circle cx="1160" cy="660" r="7"/>
+      <circle cx="160" cy="300" r="7"/>
+      <circle cx="1500" cy="300" r="7"/>
+      <circle cx="1000" cy="450" r="7"/>
+    </g>
+  </g>
+</svg>
