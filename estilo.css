@@ -608,3 +608,28 @@ h2 em { font-style: normal; color: var(--acento); }
 .rodape-contacto { font-style: normal; display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .rodape-contacto a, .rodape-legal a { color: var(--texto); text-decoration: none; }
 .rodape-contacto a:hover, .rodape-legal a:hover { color: var(--acento); }
+
+/*  ── Portada: capas que se acercan con el desplazamiento ────────────────────────
+    El navegador las prepara una vez y solo las escala (no las vuelve a dibujar en cada cuadro). */
+.cine-video, .modo-video .plano.cena-foto { will-change: transform; }
+
+/*  ── Celular y tablet: desplazamiento fluido ─────────────────────────────────────
+    En pantallas táctiles se apagan los efectos que obligan a redibujar toda la pantalla en cada cuadro.
+    El aspecto es casi igual: los paneles quedan un poco más opacos en lugar de desenfocar lo que tienen detrás. */
+@media (hover: none), (max-width: 860px) {
+  /* grano de película quieto (antes se movía 4 veces por segundo sobre toda la página) */
+  body::after { inset: 0; animation: none; }
+  /* sin desenfoque de fondo: es el efecto más pesado al desplazarse en celular */
+  :root { --painel: rgb(40 22 110 / .88); }
+  .painel, .sonido-btn, .topo, .topo.rolou { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .painel--vidro { background: rgb(40 22 110 / .8); }
+  .topo.rolou { background: rgb(40 22 110 / .95); }
+  .sonido-btn { background: rgb(40 22 110 / .85); }
+  /* textos de la portada: aparecen sin desenfoque animado */
+  .momento, .momento.ativo { filter: none; }
+  /* portada más corta: se llega antes al contenido */
+  .cine { --altura: 300vh !important; }
+  /* animaciones continuas que redibujan: brillo de la tarjeta de garantía y línea del QR (en el celular no se escanea la propia pantalla) */
+  .cifra--garantia { animation: none; box-shadow: 0 0 0 1px rgb(74 222 128 / .6), 0 18px 46px rgb(22 163 74 / .35); }
+  .qr-scan { animation: none; display: none; }
+}

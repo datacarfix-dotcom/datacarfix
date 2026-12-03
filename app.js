@@ -2,6 +2,8 @@
   const S = window.SITE || {};
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const celular = matchMedia("(max-width: 760px)").matches;
+  // Celulares y tablets (pantalla táctil o angosta): se apagan los efectos que traban el desplazamiento
+  const tactil = matchMedia("(hover: none), (max-width: 860px)").matches;
   const limitar = (v) => Math.min(1, Math.max(0, v));
 
   /*  ── Portada: el desplazamiento avanza la escena ─────────────────────────────
@@ -29,34 +31,51 @@
       desenharEm = iniciarPlano(plano);
     }
 
-    const progresso = () => {
-      const r = cine.getBoundingClientRect();
-      const curso = cine.offsetHeight - innerHeight;
-      return limitar(-r.top / (curso || 1));
+    // Medidas de la portada: se leen solo al cargar y al cambiar el tamaño de la pantalla
+    // (leerlas en cada cuadro obliga al navegador a recalcular la página y traba el desplazamiento en celular)
+    let inicioCine = 0, curso = 1;
+    const medir = () => {
+      inicioCine = cine.getBoundingClientRect().top + scrollY;
+      curso = Math.max(1, cine.offsetHeight - innerHeight);
     };
+    medir();
+    const progresso = () => limitar((scrollY - inicioCine) / curso);
 
+    const estados = momentos.map(() => null);
+    let andou = null;
     const atualizarMomentos = (p) => {
-      for (const m of momentos) {
+      momentos.forEach((m, i) => {
         const de = parseFloat(m.dataset.de || 0), ate = parseFloat(m.dataset.ate || 1);
-        m.classList.toggle("ativo", p >= de && (p < ate || (ate >= 1 && p >= 1)));
-      }
-      cine.classList.toggle("andou", p > 0.02);
+        const on = p >= de && (p < ate || (ate >= 1 && p >= 1));
+        if (on !== estados[i]) { estados[i] = on; m.classList.toggle("ativo", on); }
+      });
+      const a = p > 0.02;
+      if (a !== andou) { andou = a; cine.classList.toggle("andou", a); }
     };
 
     if (reduzir) {
       desenharEm(1); // sin animación: el plano aparece completo
       atualizarMomentos(0);
     } else {
-      let atual = 0;
+      // La animación corre solo mientras la portada está en pantalla y se está moviendo;
+      // en reposo o fuera de pantalla no gasta nada (antes corría siempre, 60 veces por segundo).
+      const suavizado = tactil ? 0.32 : 0.18; // en celular sigue al dedo más de cerca
+      let atual = progresso(), rodando = false, enPantalla = true;
       const quadro = () => {
         const alvo = progresso();
-        atual += (alvo - atual) * 0.18; // suaviza: sensación de película, no de diapositiva
-        if (Math.abs(alvo - atual) < 0.0005) atual = alvo;
+        atual += (alvo - atual) * suavizado; // suaviza: sensación de película, no de diapositiva
+        if (Math.abs(alvo - atual) < 0.0005 || !enPantalla) atual = alvo;
         desenharEm(atual);
         atualizarMomentos(atual);
-        requestAnimationFrame(quadro);
+        if (atual !== alvo) requestAnimationFrame(quadro);
+        else rodando = false;
       };
-      requestAnimationFrame(quadro);
+      const acordar = () => { if (!rodando) { rodando = true; requestAnimationFrame(quadro); } };
+      addEventListener("scroll", () => { if (enPantalla) acordar(); }, { passive: true });
+      addEventListener("resize", () => { medir(); acordar(); });
+      addEventListener("load", () => { medir(); acordar(); });
+      new IntersectionObserver(([e]) => { enPantalla = e.isIntersecting; acordar(); }).observe(cine);
+      acordar();
     }
   }
 
@@ -504,8 +523,11 @@
 
   /*  ── Parallax leve en las artes ────────────────────────────────────────────  */
   const artes = reduzir ? [] : [...document.querySelectorAll(".arte:not(.arte--foto)")]; // la foto no se mueve: así no se corta la cara
-  if (artes.length) {
+  // En celular no hay parallax: mover imágenes con máscara y mezcla de color en cada cuadro es lo que más traba allí.
+  if (artes.length && !tactil) {
+    let pendienteMover = false;
     const mover = () => {
+      pendienteMover = false;
       for (const a of artes) {
         const r = a.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > innerHeight) continue;
@@ -513,7 +535,8 @@
         a.style.transform = `translate3d(0, ${(c * -60).toFixed(1)}px, 0) scale(1.08)`;
       }
     };
-    addEventListener("scroll", () => requestAnimationFrame(mover), { passive: true });
+    // un solo cálculo por cuadro, aunque lleguen varios eventos de desplazamiento
+    addEventListener("scroll", () => { if (!pendienteMover) { pendienteMover = true; requestAnimationFrame(mover); } }, { passive: true });
     mover();
   }
 
